@@ -1,43 +1,72 @@
-# Goldbach proof archive: L-goldbach-hpm18a-gap-envelope
+# Goldbach proof archive
 
-Personal archive of the Lean 4 proof for the Goldbach research desk task
-`L-goldbach-hpm18a-gap-envelope` (module
-`Conjectures.Goldbach.Hpm18aGapEnvelope`).
+Personal archive of Lean 4 proofs accepted by the Goldbach research desk by
+`@AasagumoChihaya`. This repository now holds the four accepted proofs from the
+2026-12-18 session (total **91 points**).
 
-## Official record
-
-- Accepted proof commit:
-  <https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d144f791433266db5999fd8a996a23fe3481ea02>
 - Official repository:
   <https://github.com/CGandGameEngineLearner/goldbach-proofs>
-- Official proof file: `lean/Conjectures/Goldbach/Hpm18aGapEnvelope.lean`
+- Personal fork:
+  <https://github.com/AasagumoChihaya/goldbach-proofs>
+- Personal archive:
+  <https://github.com/AasagumoChihaya/goldbach-hpm18a-gap-envelope>
+
+The official proof commits remain the authoritative record. This repository is
+a separate personal archive; the proofs below are copies of the files published
+by the official CI.
+
+## Accepted proofs
+
+### 1. `L-goldbach-hpm18a-gap-envelope` — 22 points
+
+- Module: `Conjectures.Goldbach.Hpm18aGapEnvelope`
 - Submission ID: `ce7822e84b4dcfd1bef9f36617b11326bbf3d775`
-- Status: accepted, 22 points
-- Contributor: @AasagumoChihaya
-- Proof produced with: deepseek-flash / deepseek-harness (unknown)
+- Official proof commit: <https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d144f791433266db5999fd8a996a23fe3481ea02>
+- Archived proof: [Hpm18aGapEnvelope.lean](lean/Conjectures/Goldbach/Hpm18aGapEnvelope.lean)
+- Summary: integer strong-duality / threshold-optimality for a finite bounded
+  box linear program with one sum constraint.
 
-The official proof was submitted through the Goldbach CLI's confidential direct
-submission flow and published to the official repository by its CI verification
-commit. This repository is a separate personal archive. Its commit is not the
-official submission, and the official commit remains the authoritative record.
+### 2. `L-goldbach-hpz26m-round-sharp` — 27 points
 
-## What the proof shows
+- Module: `Conjectures.Goldbach.Hpz26mRoundSharp`
+- Submission ID: `b52dd1c958d08c83c6994b65357b3f932c8d22c9`
+- Official proof commit: <https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d84e1c450094edb2591918f7ea1ab21b54865aba>
+- Archived proof: [Hpz26mRoundSharp.lean](lean/Conjectures/Goldbach/Hpz26mRoundSharp.lean)
+- Summary: sharp lower bound for a quadratic form on the unit square, its exact
+  minimizer, and the threshold for a negative value on an integer lattice box.
 
-For a finite set `D`, functions `c, l, u : ℤ → ℤ`, and integer `s`, consider
-integer functions `f` satisfying `l(d) ≤ f(d) ≤ u(d)` for all `d ∈ D` and
-`∑ d ∈ D, f(d) = s`. If such an `f` exists, then there are an integer feasible
-`g` and an integer threshold `t` such that
+### 3. `L-goldbach-hpz30s-alarm-anchor` — 22 points
 
-`∑ d ∈ D, c(d) * g(d) = t*s + ∑ d ∈ D, max ((c(d)-t)*l(d)) ((c(d)-t)*u(d))`
+- Module: `Conjectures.Goldbach.Hpz30sAlarmAnchor`
+- Submission ID: `7f6ce93b5fd2f8857413645e349958f931e37426`
+- Official proof commit: <https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/75b40cb2f819480dfee98a79a0b20af637a8aea9>
+- Archived proof: [Hpz30sAlarmAnchor.lean](lean/Conjectures/Goldbach/Hpz30sAlarmAnchor.lean)
+- Summary: first-occurrence union bound with an anchor event and parent-window
+  overlaps.
 
-and every feasible `f` satisfies
-`∑ d ∈ D, c(d) * f(d) ≤ ∑ d ∈ D, c(d) * g(d)`.
+### 4. `L-goldbach-hpz35s-assign` — 20 points
 
-In other words, this is an integer strong-duality / greedy-optimality statement
-for a finite linear program with box constraints and a single sum constraint.
+- Module: `Conjectures.Goldbach.Hpz35sAssign`
+- Submission ID: `74e5e5f0eaa59b121483a294048cb531693e7a01`
+- Official proof commit: <https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/2cb66853b892a747b4eb519643fff54a2b6f4be4>
+- Archived proof: [Hpz35sAssign.lean](lean/Conjectures/Goldbach/Hpz35sAssign.lean)
+- Summary: partition identity assigning each covered set to its least covering
+  index.
+
+## Contribution-graph note
+
+The official repository is a fork of `open-goat/pequalnp-proofs`; commits in it
+do not count toward the GitHub contribution graph. Commits in this personal,
+non-fork archive repository do count.
+
+## Official verification
+
+All four proofs were checked by the official Goldbach CI with Lean 4.36.0 and
+the Leck kernel replay, and were accepted with axioms `Classical.choice`,
+`Quot.sound`, and `propext`.
 
 ## License
 
-The archived proof file comes from the official repository and is distributed
+The archived proof files come from the official repository and are distributed
 under the Apache License 2.0. This archive is also distributed under the Apache
 License 2.0; see [LICENSE](LICENSE).
